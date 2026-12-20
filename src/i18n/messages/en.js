@@ -37,7 +37,6 @@ const en = {
   chooseLanguage: "Choose a language or keep automatic detection.",
   noResults: "No matching coverage found yet. The claim stays on watch.",
   weekPlan: "Week 1: daily recheck. Then half as often, until True or False reaches 90%.",
-  ownerOnly: "This bot answers only its owner.",
   headlineLabel: "Headline",
   searchLabel: "Search",
   postLabel: "Post text",

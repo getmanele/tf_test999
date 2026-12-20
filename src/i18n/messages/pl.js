@@ -37,7 +37,6 @@ const pl = {
   chooseLanguage: "Wybierz język albo zostaw wykrywanie automatyczne.",
   noResults: "Na razie brak trafień. Zapytanie zostaje pod obserwacją.",
   weekPlan: "Pierwszy tydzień: codziennie. Potem dwa razy rzadziej, aż Prawda albo Fałsz osiągnie 90%.",
-  ownerOnly: "Ten bot odpowiada tylko właścicielowi.",
   headlineLabel: "Nagłówek",
   searchLabel: "Wyszukiwanie",
   postLabel: "Tekst wpisu",
