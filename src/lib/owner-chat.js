@@ -1,9 +1,8 @@
 import { sql } from "./db.js";
 
-const OWNER_TELEGRAM_ID = "265815885";
-
 export function isSavedChatUser(telegramId) {
-  return String(telegramId || "") === OWNER_TELEGRAM_ID;
+  const ownerId = process.env.TELEGRAM_OWNER_ID?.trim() ?? "";
+  return Boolean(ownerId) && String(telegramId || "") === ownerId;
 }
 
 export async function saveOwnerChatMessage({ telegramId, direction, text }) {

@@ -52,22 +52,6 @@ export async function getUserByTelegram(telegramId) {
   return rows[0] || null;
 }
 
-export async function allowTelegramOwner(telegramId, { claim = false } = {}) {
-  const id = String(telegramId || "");
-  if (!id) return false;
-  const configured = process.env.TELEGRAM_OWNER_ID?.trim() ?? "";
-  if (configured) return configured === id;
-  if (claim) {
-    await sql(
-      `insert into bot_settings (key, value) values ('owner_telegram_id', $1)
-       on conflict (key) do nothing`,
-      [id],
-    );
-  }
-  const rows = await sql(`select value from bot_settings where key = 'owner_telegram_id'`);
-  return rows[0]?.value === id;
-}
-
 async function runSearch(query, locale, kind, claimText = query) {
   const coverage = await searchCoverage(query, locale, claimText);
   const aiItems = kind === "video" ? await searchAiSignals(query) : [];

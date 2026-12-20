@@ -1,5 +1,5 @@
 import { detectLocale, t } from "../i18n/index.js";
-import { allowTelegramOwner, createCheck, getUserByTelegram, upsertUser } from "./checks.js";
+import { createCheck, getUserByTelegram, upsertUser } from "./checks.js";
 import { saveOwnerChatMessage } from "./owner-chat.js";
 import {
   answerCallback,
@@ -55,22 +55,10 @@ async function localeFor(from) {
   return detectLocale(stored?.language, from.language_code);
 }
 
-async function rejectIfNotOwner(from, chatId, locale, claim = false) {
-  const allowed = await allowTelegramOwner(from.id, { claim });
-  if (allowed) return false;
-  if (chatId) await sendMessage(chatId, t(locale, "ownerOnly"));
-  return true;
-}
-
 export async function handleTelegramUpdate(update) {
   if (update.callback_query) {
     const query = update.callback_query;
     const from = query.from;
-    const locale = detectLocale(from.language_code);
-    if (await rejectIfNotOwner(from, query.message?.chat?.id, locale)) {
-      await answerCallback(query.id);
-      return;
-    }
     const data = String(query.data || "");
     if (data.startsWith("lang:")) {
       const language = data.slice(5);
@@ -98,9 +86,6 @@ export async function handleTelegramUpdate(update) {
     direction: "in",
     text: text || (message.video || message.video_note || message.document ? "[video]" : ""),
   });
-  const claim = text === "/start" || text.startsWith("/start ");
-  if (await rejectIfNotOwner(from, chatId, locale, claim)) return;
-
   await upsertUser({
     telegramId: from.id,
     username: from.username,
